@@ -1,0 +1,23 @@
+=== SQL ===
+-- [Q10] 분류별 대여 횟수와 평균 대여료 — COUNT, AVG, GROUP BY
+SELECT category.name,
+       COUNT(*)                 AS rental_count,
+       ROUND(AVG(rental.fee), 1) AS avg_fee
+FROM rental
+INNER JOIN book     ON rental.book_id   = book.id
+INNER JOIN category ON book.category_id = category.id
+GROUP BY category.id, category.name
+ORDER BY rental_count DESC, category.name;
+
+=== 실행 결과 ===
++----------+--------------+---------+
+|   name   | rental_count | avg_fee |
++----------+--------------+---------+
+| 소설     |            9 |   944.4 |
+| 과학     |            2 |  1500.0 |
+| 역사     |            2 |  1500.0 |
+| 인문     |            2 |  1000.0 |
+| 경제경영 |            1 |  1000.0 |
+| 에세이   |            1 |   500.0 |
+| 자기계발 |            1 |  1000.0 |
++----------+--------------+---------+

@@ -1,0 +1,7 @@
+=== SQL ===
+-- [Q19] 없는 회원(99번)의 대여 기록 넣기 — FK 에러
+INSERT INTO rental (id, member_id, book_id, rented_at, due_at, returned_at, status, fee)
+VALUES (100, 99, 1, '2026-11-28', '2026-12-12', NULL, '대여중', 1000);
+
+=== 실행 결과 ===
+Error near line 4: FOREIGN KEY constraint failed

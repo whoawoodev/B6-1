@@ -1,0 +1,19 @@
+=== SQL ===
+-- [Q11] 2번 이상 빌린 회원만 보기 — COUNT, GROUP BY + HAVING
+SELECT member_id, COUNT(*) AS rental_count
+FROM rental
+GROUP BY member_id
+HAVING COUNT(*) >= 2
+ORDER BY rental_count DESC, member_id;
+
+=== 실행 결과 ===
++-----------+--------------+
+| member_id | rental_count |
++-----------+--------------+
+|         1 |            4 |
+|         2 |            3 |
+|         3 |            3 |
+|         4 |            2 |
+|         5 |            2 |
+|         6 |            2 |
++-----------+--------------+

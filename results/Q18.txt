@@ -1,0 +1,22 @@
+=== SQL ===
+-- [Q18] 같은 요구를 서브쿼리로 — WHERE EXISTS
+SELECT id, name
+FROM member
+WHERE EXISTS (
+    SELECT 1 FROM rental WHERE rental.member_id = member.id
+)
+ORDER BY id;
+
+=== 실행 결과 ===
++----+--------+
+| id |  name  |
++----+--------+
+|  1 | 김하나 |
+|  2 | 이두리 |
+|  3 | 박세나 |
+|  4 | 최민준 |
+|  5 | 정서연 |
+|  6 | 강도윤 |
+|  7 | 조하은 |
+|  8 | 윤지호 |
++----+--------+

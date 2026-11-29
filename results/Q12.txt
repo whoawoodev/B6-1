@@ -1,0 +1,12 @@
+=== SQL ===
+-- [Q12] 한 번도 대여되지 않은 책 찾기 — WHERE NOT IN (서브쿼리)
+SELECT id, title, author
+FROM book
+WHERE id NOT IN (SELECT book_id FROM rental);
+
+=== 실행 결과 ===
++----+---------------+--------+
+| id |     title     | author |
++----+---------------+--------+
+| 13 | 82년생 김지영 | 조남주 |
++----+---------------+--------+

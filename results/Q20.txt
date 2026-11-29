@@ -1,0 +1,6 @@
+=== SQL ===
+-- [Q20] 대여 기록이 있는 회원(1번) 삭제 — FK 에러
+DELETE FROM member WHERE id = 1;
+
+=== 실행 결과 ===
+Error near line 4: FOREIGN KEY constraint failed

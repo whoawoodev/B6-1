@@ -1,0 +1,26 @@
+=== SQL ===
+-- [Q08] 책별 대여 횟수 (한 번도 안 빌려간 책도 0으로 표시) — LEFT JOIN + GROUP BY
+SELECT book.title, COUNT(rental.id) AS rental_count
+FROM book
+LEFT JOIN rental ON rental.book_id = book.id
+GROUP BY book.id, book.title
+ORDER BY rental_count DESC, book.title;
+
+=== 실행 결과 ===
++------------------------+--------------+
+|         title          | rental_count |
++------------------------+--------------+
+| 데미안                 |            2 |
+| 사피엔스               |            2 |
+| 아몬드                 |            2 |
+| 정의란 무엇인가        |            2 |
+| 채식주의자             |            2 |
+| 해리포터와 마법사의 돌 |            2 |
+| 돈의 속성              |            1 |
+| 아주 작은 습관의 힘    |            1 |
+| 어린왕자               |            1 |
+| 언어의 온도            |            1 |
+| 이기적 유전자          |            1 |
+| 코스모스               |            1 |
+| 82년생 김지영          |            0 |
++------------------------+--------------+

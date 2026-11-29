@@ -1,0 +1,20 @@
+=== SQL ===
+-- [Q16] 한 번이라도 대여한 회원 찾기 — INNER JOIN + DISTINCT
+SELECT DISTINCT member.id, member.name
+FROM member
+INNER JOIN rental ON rental.member_id = member.id
+ORDER BY member.id;
+
+=== 실행 결과 ===
++----+--------+
+| id |  name  |
++----+--------+
+|  1 | 김하나 |
+|  2 | 이두리 |
+|  3 | 박세나 |
+|  4 | 최민준 |
+|  5 | 정서연 |
+|  6 | 강도윤 |
+|  7 | 조하은 |
+|  8 | 윤지호 |
++----+--------+

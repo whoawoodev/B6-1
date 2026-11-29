@@ -1,0 +1,15 @@
+=== SQL ===
+-- [Q14] 대여 기록이 없는 10번 회원 탈퇴 처리 — DELETE
+DELETE FROM member
+WHERE id = 10;
+-- 확인: 남은 회원 수와 10번 회원 존재 여부
+SELECT COUNT(*) AS member_count,
+       SUM(CASE WHEN id = 10 THEN 1 ELSE 0 END) AS id10_exists
+FROM member;
+
+=== 실행 결과 ===
++--------------+-------------+
+| member_count | id10_exists |
++--------------+-------------+
+|            9 |           0 |
++--------------+-------------+

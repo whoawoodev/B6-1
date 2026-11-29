@@ -1,0 +1,20 @@
+=== SQL ===
+-- [Q17] 같은 요구를 서브쿼리로 — WHERE IN
+SELECT id, name
+FROM member
+WHERE id IN (SELECT member_id FROM rental)
+ORDER BY id;
+
+=== 실행 결과 ===
++----+--------+
+| id |  name  |
++----+--------+
+|  1 | 김하나 |
+|  2 | 이두리 |
+|  3 | 박세나 |
+|  4 | 최민준 |
+|  5 | 정서연 |
+|  6 | 강도윤 |
+|  7 | 조하은 |
+|  8 | 윤지호 |
++----+--------+

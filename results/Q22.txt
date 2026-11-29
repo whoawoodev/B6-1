@@ -1,0 +1,17 @@
+=== SQL ===
+-- [Q22] 월별 대여 건수와 대여료 합계 — SUBSTR, GROUP BY
+SELECT SUBSTR(rented_at, 1, 7) AS month,
+       COUNT(*)                AS rental_count,
+       SUM(fee)                AS total_fee
+FROM rental
+GROUP BY SUBSTR(rented_at, 1, 7)
+ORDER BY month;
+
+=== 실행 결과 ===
++---------+--------------+-----------+
+|  month  | rental_count | total_fee |
++---------+--------------+-----------+
+| 2026-09 |            3 |      3000 |
+| 2026-10 |            4 |      4000 |
+| 2026-11 |           11 |     12000 |
++---------+--------------+-----------+

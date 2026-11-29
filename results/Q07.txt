@@ -1,0 +1,14 @@
+=== SQL ===
+-- [Q07] 한 번도 대여하지 않은 회원 찾기 — LEFT JOIN + IS NULL
+SELECT member.id, member.name, member.email
+FROM member
+LEFT JOIN rental ON rental.member_id = member.id
+WHERE rental.id IS NULL;
+
+=== 실행 결과 ===
++----+--------+-----------------+
+| id |  name  |      email      |
++----+--------+-----------------+
+|  9 | 장유나 | yuna@mail.com   |
+| 10 | 임건우 | gunwoo@mail.com |
++----+--------+-----------------+

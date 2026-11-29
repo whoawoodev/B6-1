@@ -1,0 +1,22 @@
+=== SQL ===
+-- [Q23] 가장 많이 빌려간 책 TOP 5 — GROUP BY, ORDER BY, LIMIT
+SELECT book.title,
+       category.name AS category,
+       COUNT(*)      AS rental_count
+FROM rental
+INNER JOIN book     ON rental.book_id   = book.id
+INNER JOIN category ON book.category_id = category.id
+GROUP BY book.id, book.title, category.name
+ORDER BY rental_count DESC, book.title
+LIMIT 5;
+
+=== 실행 결과 ===
++-----------------+----------+--------------+
+|      title      | category | rental_count |
++-----------------+----------+--------------+
+| 데미안          | 소설     |            2 |
+| 사피엔스        | 역사     |            2 |
+| 아몬드          | 소설     |            2 |
+| 정의란 무엇인가 | 인문     |            2 |
+| 채식주의자      | 소설     |            2 |
++-----------------+----------+--------------+

@@ -1,0 +1,32 @@
+=== SQL ===
+-- [Q24] 회원별 연체 횟수와 연체율 — CASE, SUM, GROUP BY
+SELECT member.name,
+       COUNT(*) AS rental_count,
+       SUM(CASE
+             WHEN rental.returned_at > rental.due_at THEN 1
+             WHEN rental.returned_at IS NULL AND rental.due_at < '2026-11-28' THEN 1
+             ELSE 0
+           END) AS late_count,
+       ROUND(100.0 * SUM(CASE
+             WHEN rental.returned_at > rental.due_at THEN 1
+             WHEN rental.returned_at IS NULL AND rental.due_at < '2026-11-28' THEN 1
+             ELSE 0
+           END) / COUNT(*), 1) AS late_rate_percent
+FROM rental
+INNER JOIN member ON rental.member_id = member.id
+GROUP BY member.id, member.name
+ORDER BY late_count DESC, late_rate_percent DESC, member.name;
+
+=== 실행 결과 ===
++--------+--------------+------------+-------------------+
+|  name  | rental_count | late_count | late_rate_percent |
++--------+--------------+------------+-------------------+
+| 최민준 |            2 |          2 |             100.0 |
+| 이두리 |            3 |          1 |              33.3 |
+| 김하나 |            4 |          1 |              25.0 |
+| 강도윤 |            2 |          0 |               0.0 |
+| 박세나 |            3 |          0 |               0.0 |
+| 윤지호 |            1 |          0 |               0.0 |
+| 정서연 |            2 |          0 |               0.0 |
+| 조하은 |            1 |          0 |               0.0 |
++--------+--------------+------------+-------------------+

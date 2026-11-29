@@ -1,0 +1,26 @@
+=== SQL ===
+-- [Q15] rental.member_id에 인덱스 만들기 — CREATE INDEX
+-- 이유: 회원별 대여 조회와 member JOIN에 member_id가 자주 쓰여서, rental 전체를 훑지 않고 바로 찾게 하려고
+SELECT '인덱스 만들기 전' AS step;
+-- [SQLite 전용] EXPLAIN QUERY PLAN
+EXPLAIN QUERY PLAN SELECT * FROM rental WHERE member_id = 1;
+CREATE INDEX IF NOT EXISTS idx_rental_member_id ON rental(member_id);
+SELECT '인덱스 만든 후' AS step;
+-- [SQLite 전용] EXPLAIN QUERY PLAN
+EXPLAIN QUERY PLAN SELECT * FROM rental WHERE member_id = 1;
+
+=== 실행 결과 ===
++------------------+
+|       step       |
++------------------+
+| 인덱스 만들기 전 |
++------------------+
+QUERY PLAN
+`--SCAN rental
++----------------+
+|      step      |
++----------------+
+| 인덱스 만든 후 |
++----------------+
+QUERY PLAN
+`--SEARCH rental USING INDEX idx_rental_member_id (member_id=?)
