@@ -97,6 +97,8 @@
 | [Q23](results/Q23.txt) | 지표 | 가장 많이 빌려간 책 TOP 5 | GROUP BY, ORDER BY, LIMIT |
 | [Q24](results/Q24.txt) | 지표 | 회원별 연체 횟수와 연체율 | CASE, SUM, GROUP BY |
 
+Q22~Q24 지표 3개는 [미니 리포트](report.md)에 무엇을 보는 지표인지, 결과와 해석까지 같이 정리했습니다.
+
 ## JOIN과 GROUP BY
 
 ### INNER JOIN과 LEFT JOIN
